@@ -1,196 +1,99 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090509">
-<title>Для тебя ❤️</title>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10040a"><title>Для тебя 🌹</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;min-height:100%;background:#090509;color:#ffe8ee}
-body{min-height:100svh;overflow:hidden;font-family:Georgia,"Times New Roman",serif}
-.scene{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;isolation:isolate;
- background:radial-gradient(ellipse at 50% 48%,#35101e 0%,#180a13 43%,#090509 82%);
- padding:max(24px,env(safe-area-inset-top)) 16px max(26px,env(safe-area-inset-bottom))}
-.scene:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;
- background-image:linear-gradient(rgba(255,100,140,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,100,140,.08) 1px,transparent 1px);
- background-size:34px 34px;mask-image:radial-gradient(ellipse,black,transparent 75%)}
-.content{width:min(100%,560px);text-align:center;position:relative;z-index:2}
-h1{font-weight:400;font-size:clamp(32px,8vw,52px);letter-spacing:.04em;margin:0 0 2px;text-shadow:0 0 24px #ff315c88;animation:fade .9s .2s both}
-.sub{font:11px/1.5 ui-monospace,monospace;letter-spacing:.25em;color:#d77b98;margin:0 0 2px;opacity:.8;animation:fade 1s .5s both}
-.rose-wrap{width:min(88vw,430px);height:min(68svh,500px);min-height:310px;margin:0 auto;position:relative;filter:drop-shadow(0 0 24px #ed174b55)}
-svg{width:100%;height:100%;overflow:visible}
-.codepetal{transform-box:fill-box;transform-origin:50% 88%;opacity:0;animation:petalOpen 2.4s cubic-bezier(.15,.75,.2,1) forwards}
-.p1{animation-delay:.15s}.p2{animation-delay:.32s}.p3{animation-delay:.48s}.p4{animation-delay:.64s}.p5{animation-delay:.8s}.p6{animation-delay:.96s}.p7{animation-delay:1.12s}.p8{animation-delay:1.28s}
-.core{transform-box:fill-box;transform-origin:center;opacity:0;animation:coreIn 1.5s 1.45s ease-out forwards}
-.stem{opacity:0;animation:fade 1.5s 1.05s forwards}
-.leaf{opacity:0;animation:fade 1.2s 1.45s forwards}
-.caption{font-size:clamp(17px,4.6vw,22px);line-height:1.5;color:#f2c5d0;margin:0 auto;max-width:440px;opacity:0;animation:fade 1.2s 2.3s forwards}
-.signature{font:12px ui-monospace,monospace;letter-spacing:.18em;color:#c77b91;margin-top:12px;opacity:0;animation:fade 1.2s 2.7s forwards}
-#particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.scan{position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(transparent 48%,#ff7b9b0b 50%,transparent 52%);background-size:100% 9px;opacity:.22}
-@keyframes petalOpen{0%{opacity:0;transform:scale(.12) rotate(-13deg);filter:blur(7px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1) rotate(0)}}
-@keyframes coreIn{0%{opacity:0;transform:scale(.1)}70%{opacity:1;transform:scale(1.13)}100%{opacity:1;transform:scale(1)}}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important}}
-</style>
-</head>
-<body>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#10040a;color:#f8dce4}
+body{overflow:hidden;font-family:Georgia,serif}
+.scene{height:100svh;min-height:620px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;
+background:radial-gradient(ellipse at 50% 43%,#42101f 0%,#260b17 36%,#10040a 76%)}
+.top{position:absolute;top:max(24px,env(safe-area-inset-top));z-index:3;text-align:center;font-size:clamp(17px,4vw,23px);letter-spacing:.14em;color:#e8b8c5;text-shadow:0 0 15px #f44b75}
+#flower{position:absolute;top:13%;width:min(94vw,540px);height:min(68vh,570px);z-index:2}
+.codepanel{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));width:min(92vw,520px);height:105px;overflow:hidden;
+font:10px/1.5 "Courier New",monospace;color:#e95a79;opacity:.72;text-shadow:0 0 7px #f24b72;
+mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.codepanel .bar{color:#f3a0b2;margin-bottom:4px;letter-spacing:.12em}
+#code{white-space:pre;animation:scroll 16s linear infinite}
+@keyframes scroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.bottomnote{position:absolute;bottom:145px;text-align:center;font-size:clamp(17px,4.2vw,22px);color:#e8bdc9;z-index:3;text-shadow:0 0 12px #f25b7c}
+@media(max-height:700px){#flower{top:12%;height:59vh}.bottomnote{bottom:125px}.codepanel{height:85px}}
+</style></head><body>
 <main class="scene">
-<canvas id="particles"></canvas><div class="scan"></div>
-<section class="content">
-<h1>Для тебя ❤️</h1>
-<p class="sub">A MESSAGE WRITTEN IN LIGHT</p>
-<div class="rose-wrap">
-<svg viewBox="0 0 420 500" role="img" aria-label="Роза, собранная из светящихся строк кода">
-<defs>
- <linearGradient id="petalA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9ab3"/><stop offset=".45" stop-color="#f32b60"/><stop offset="1" stop-color="#650d32"/></linearGradient>
- <linearGradient id="petalB" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#ff557e"/><stop offset=".55" stop-color="#bd164b"/><stop offset="1" stop-color="#39091f"/></linearGradient>
- <linearGradient id="stemGrad" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#235c42"/><stop offset=".5" stop-color="#7ac58a"/><stop offset="1" stop-color="#163b30"/></linearGradient>
- <pattern id="code" width="116" height="24" patternUnits="userSpaceOnUse">
-  <text x="0" y="9" fill="#ffe2eb" font-size="7.5" font-family="monospace" opacity=".82">if (love) { bloom(); }</text>
-  <text x="9" y="20" fill="#ffd0dc" font-size="6.5" font-family="monospace" opacity=".55">0101 &lt;rose/&gt; 1010</text>
- </pattern>
- <pattern id="code2" width="104" height="22" patternUnits="userSpaceOnUse">
-  <text x="0" y="9" fill="#fff0f3" font-size="7" font-family="monospace" opacity=".82">const rose = "you";</text>
-  <text x="8" y="19" fill="#ffc2d2" font-size="6" font-family="monospace" opacity=".6">return heart;</text>
- </pattern>
- <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <path id="petalShape" d="M210 258 C151 235 135 174 172 126 C198 92 239 95 255 130 C277 178 249 226 210 258Z"/>
- <clipPath id="clip1"><use href="#petalShape"/></clipPath>
-</defs>
-<!-- stem and leaves -->
-<g class="stem" filter="url(#glow)">
- <path d="M211 252 C216 315 208 375 224 456" fill="none" stroke="url(#stemGrad)" stroke-width="8" stroke-linecap="round"/>
- <path d="M217 367 C172 324 131 332 119 351 C151 383 185 387 217 367Z" fill="#174a35" stroke="#77b987" stroke-width="2"/>
- <path d="M218 403 C253 360 295 361 311 380 C286 412 252 421 218 403Z" fill="#174a35" stroke="#77b987" stroke-width="2"/>
- <path d="M125 351 Q170 356 217 367 M307 381 Q266 390 218 403" fill="none" stroke="#91d29b" stroke-width="1.5"/>
-</g>
-<!-- layered petals: repeated petal silhouette with text clipped inside -->
-<g filter="url(#glow)">
- <g class="codepetal p1" transform="rotate(-72 210 258)"><use href="#petalShape" fill="url(#petalA)" stroke="#ff9bb5" stroke-width="2"/><use href="#petalShape" fill="url(#code)" clip-path="url(#clip1)" opacity=".88"/></g>
- <g class="codepetal p2" transform="rotate(-48 210 258)"><use href="#petalShape" fill="url(#petalB)" stroke="#ff7899" stroke-width="2"/><use href="#petalShape" fill="url(#code2)" clip-path="url(#clip1)" opacity=".9"/></g>
- <g class="codepetal p3" transform="rotate(-24 210 258)"><use href="#petalShape" fill="url(#petalA)" stroke="#ff9bb5" stroke-width="2"/><use href="#petalShape" fill="url(#code)" clip-path="url(#clip1)" opacity=".9"/></g>
- <g class="codepetal p4" transform="rotate(0 210 258)"><use href="#petalShape" fill="url(#petalB)" stroke="#ff7899" stroke-width="2"/><use href="#petalShape" fill="url(#code2)" clip-path="url(#clip1)" opacity=".9"/></g>
- <g class="codepetal p5" transform="rotate(24 210 258)"><use href="#petalShape" fill="url(#petalA)" stroke="#ff9bb5" stroke-width="2"/><use href="#petalShape" fill="url(#code)" clip-path="url(#clip1)" opacity=".9"/></g>
- <g class="codepetal p6" transform="rotate(48 210 258)"><use href="#petalShape" fill="url(#petalB)" stroke="#ff7899" stroke-width="2"/><use href="#petalShape" fill="url(#code2)" clip-path="url(#clip1)" opacity=".9"/></g>
- <g class="codepetal p7" transform="rotate(72 210 258)"><use href="#petalShape" fill="url(#petalA)" stroke="#ff9bb5" stroke-width="2"/><use href="#petalShape" fill="url(#code)" clip-path="url(#clip1)" opacity=".9"/></g>
- <g class="core" filter="url(#glow)">
-  <path d="M210 247 C174 224 183 183 211 177 C238 171 254 204 232 224 C219 236 207 223 214 211 C220 201 231 210 226 218 C245 196 224 166 200 179 C166 197 184 244 210 258Z" fill="#a90e40" stroke="#ffb0c2" stroke-width="2"/>
-  <path d="M210 247 C185 225 194 197 211 191 C226 185 239 204 226 218" fill="none" stroke="url(#code2)" stroke-width="5"/>
- </g>
-</g>
-</svg>
-</div>
-<p class="caption">Ты — самое красивое, что случалось в моей истории.</p>
-<div class="signature">С ТЕПЛОМ И ЛЮБОВЬЮ · 🌹</div>
-</section>
+<div class="top">Для тебя 🌸</div>
+<canvas id="flower"></canvas>
+<div class="bottomnote">Ты — моё самое красивое чувство ❤️</div>
+<div class="codepanel"><div class="bar">● ● ● &nbsp; rose.exe — running</div><div id="code"></div></div>
 </main>
 <script>
-const c=document.getElementById('particles'),ctx=c.getContext('2d');let w=0,h=0,stars=[];
-function resize(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0);
- stars=Array.from({length:Math.min(110,Math.floor(w/3))},()=>({x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*1.7,v:.12+Math.random()*.42,a:.2+Math.random()*.65,p:Math.random()*6.28}));}
-function frame(t){ctx.clearRect(0,0,w,h);for(const s of stars){s.y-=s.v;s.p+=.025;if(s.y<0){s.y=h;s.x=Math.random()*w}
- const a=s.a*(.55+.45*Math.sin(s.p+t*.0007));ctx.beginPath();ctx.arc(s.x+Math.sin(s.p)*3,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,145,174,${a})`;ctx.shadowBlur=12;ctx.shadowColor='#ff315c';ctx.fill();}
- requestAnimationFrame(frame)}
-addEventListener('resize',resize);resize();requestAnimationFrame(frame);
-</script>
-</body></html>
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090509">
-<title>Для тебя ❤️</title>
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;min-height:100%;background:#090509;color:#ffe8ee}
-body{min-height:100svh;overflow:hidden;font-family:Georgia,"Times New Roman",serif}
-.scene{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;isolation:isolate;
- background:radial-gradient(ellipse at 50% 48%,#35101e 0%,#180a13 43%,#090509 82%);
- padding:max(24px,env(safe-area-inset-top)) 16px max(26px,env(safe-area-inset-bottom))}
-.scene:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;
- background-image:linear-gradient(rgba(255,100,140,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,100,140,.08) 1px,transparent 1px);
- background-size:34px 34px;mask-image:radial-gradient(ellipse,black,transparent 75%)}
-.content{width:min(100%,560px);text-align:center;position:relative;z-index:2}
-h1{font-weight:400;font-size:clamp(32px,8vw,52px);letter-spacing:.04em;margin:0 0 2px;text-shadow:0 0 24px #ff315c88;animation:fade .9s .2s both}
-.sub{font:11px/1.5 ui-monospace,monospace;letter-spacing:.25em;color:#d77b98;margin:0 0 2px;opacity:.8;animation:fade 1s .5s both}
-.rose-wrap{width:min(88vw,430px);height:min(68svh,500px);min-height:310px;margin:0 auto;position:relative;filter:drop-shadow(0 0 24px #ed174b55)}
-svg{width:100%;height:100%;overflow:visible}
-.codepetal{transform-box:fill-box;transform-origin:50% 88%;opacity:0;animation:petalOpen 2.4s cubic-bezier(.15,.75,.2,1) forwards}
-.p1{animation-delay:.15s}.p2{animation-delay:.32s}.p3{animation-delay:.48s}.p4{animation-delay:.64s}.p5{animation-delay:.8s}.p6{animation-delay:.96s}.p7{animation-delay:1.12s}.p8{animation-delay:1.28s}
-.core{transform-box:fill-box;transform-origin:center;opacity:0;animation:coreIn 1.5s 1.45s ease-out forwards}
-.stem{opacity:0;animation:fade 1.5s 1.05s forwards}
-.leaf{opacity:0;animation:fade 1.2s 1.45s forwards}
-.caption{font-size:clamp(17px,4.6vw,22px);line-height:1.5;color:#f2c5d0;margin:0 auto;max-width:440px;opacity:0;animation:fade 1.2s 2.3s forwards}
-.signature{font:12px ui-monospace,monospace;letter-spacing:.18em;color:#c77b91;margin-top:12px;opacity:0;animation:fade 1.2s 2.7s forwards}
-#particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.scan{position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(transparent 48%,#ff7b9b0b 50%,transparent 52%);background-size:100% 9px;opacity:.22}
-@keyframes petalOpen{0%{opacity:0;transform:scale(.12) rotate(-13deg);filter:blur(7px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1) rotate(0)}}
-@keyframes coreIn{0%{opacity:0;transform:scale(.1)}70%{opacity:1;transform:scale(1.13)}100%{opacity:1;transform:scale(1)}}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important}}
-</style>
-</head>
-<body>
-<main class="scene">
-<canvas id="particles"></canvas><div class="scan"></div>
-<section class="content">
-<h1>Для тебя ❤️</h1>
-<p class="sub">A MESSAGE WRITTEN IN LIGHT</p>
-<div class="rose-wrap">
-<svg viewBox="0 0 420 500" role="img" aria-label="Роза, собранная из светящихся строк кода">
-<defs>
- <linearGradient id="petalA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9ab3"/><stop offset=".45" stop-color="#f32b60"/><stop offset="1" stop-color="#650d32"/></linearGradient>
- <linearGradient id="petalB" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#ff557e"/><stop offset=".55" stop-color="#bd164b"/><stop offset="1" stop-color="#39091f"/></linearGradient>
- <linearGradient id="stemGrad" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#235c42"/><stop offset=".5" stop-color="#7ac58a"/><stop offset="1" stop-color="#163b30"/></linearGradient>
- <pattern id="code" width="116" height="24" patternUnits="userSpaceOnUse">
-  <text x="0" y="9" fill="#ffe2eb" font-size="7.5" font-family="monospace" opacity=".82">if (love) { bloom(); }</text>
-  <text x="9" y="20" fill="#ffd0dc" font-size="6.5" font-family="monospace" opacity=".55">0101 &lt;rose/&gt; 1010</text>
- </pattern>
- <pattern id="code2" width="104" height="22" patternUnits="userSpaceOnUse">
-  <text x="0" y="9" fill="#fff0f3" font-size="7" font-family="monospace" opacity=".82">const rose = "you";</text>
-  <text x="8" y="19" fill="#ffc2d2" font-size="6" font-family="monospace" opacity=".6">return heart;</text>
- </pattern>
- <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <path id="petalShape" d="M210 258 C151 235 135 174 172 126 C198 92 239 95 255 130 C277 178 249 226 210 258Z"/>
- <clipPath id="clip1"><use href="#petalShape"/></clipPath>
-</defs>
-<!-- stem and leaves -->
-<g class="stem" filter="url(#glow)">
- <path d="M211 252 C216 315 208 375 224 456" fill="none" stroke="url(#stemGrad)" stroke-width="8" stroke-linecap="round"/>
- <path d="M217 367 C172 324 131 332 119 351 C151 383 185 387 217 367Z" fill="#174a35" stroke="#77b987" stroke-width="2"/>
- <path d="M218 403 C253 360 295 361 311 380 C286 412 252 421 218 403Z" fill="#174a35" stroke="#77b987" stroke-width="2"/>
- <path d="M125 351 Q170 356 217 367 M307 381 Q266 390 218 403" fill="none" stroke="#91d29b" stroke-width="1.5"/>
-</g>
-<!-- layered petals: repeated petal silhouette with text clipped inside -->
-<g filter="url(#glow)">
- <g class="codepetal p1" transform="rotate(-72 210 258)"><use href="#petalShape" fill="url(#petalA)" stroke="#ff9bb5" stroke-width="2"/><use href="#petalShape" fill="url(#code)" clip-path="url(#clip1)" opacity=".88"/></g>
- <g class="codepetal p2" transform="rotate(-48 210 258)"><use href="#petalShape" fill="url(#petalB)" stroke="#ff7899" stroke-width="2"/><use href="#petalShape" fill="url(#code2)" clip-path="url(#clip1)" opacity=".9"/></g>
- <g class="codepetal p3" transform="rotate(-24 210 258)"><use href="#petalShape" fill="url(#petalA)" stroke="#ff9bb5" stroke-width="2"/><use href="#petalShape" fill="url(#code)" clip-path="url(#clip1)" opacity=".9"/></g>
- <g class="codepetal p4" transform="rotate(0 210 258)"><use href="#petalShape" fill="url(#petalB)" stroke="#ff7899" stroke-width="2"/><use href="#petalShape" fill="url(#code2)" clip-path="url(#clip1)" opacity=".9"/></g>
- <g class="codepetal p5" transform="rotate(24 210 258)"><use href="#petalShape" fill="url(#petalA)" stroke="#ff9bb5" stroke-width="2"/><use href="#petalShape" fill="url(#code)" clip-path="url(#clip1)" opacity=".9"/></g>
- <g class="codepetal p6" transform="rotate(48 210 258)"><use href="#petalShape" fill="url(#petalB)" stroke="#ff7899" stroke-width="2"/><use href="#petalShape" fill="url(#code2)" clip-path="url(#clip1)" opacity=".9"/></g>
- <g class="codepetal p7" transform="rotate(72 210 258)"><use href="#petalShape" fill="url(#petalA)" stroke="#ff9bb5" stroke-width="2"/><use href="#petalShape" fill="url(#code)" clip-path="url(#clip1)" opacity=".9"/></g>
- <g class="core" filter="url(#glow)">
-  <path d="M210 247 C174 224 183 183 211 177 C238 171 254 204 232 224 C219 236 207 223 214 211 C220 201 231 210 226 218 C245 196 224 166 200 179 C166 197 184 244 210 258Z" fill="#a90e40" stroke="#ffb0c2" stroke-width="2"/>
-  <path d="M210 247 C185 225 194 197 211 191 C226 185 239 204 226 218" fill="none" stroke="url(#code2)" stroke-width="5"/>
- </g>
-</g>
-</svg>
-</div>
-<p class="caption">Ты — самое красивое, что случалось в моей истории.</p>
-<div class="signature">С ТЕПЛОМ И ЛЮБОВЬЮ · 🌹</div>
-</section>
-</main>
-<script>
-const c=document.getElementById('particles'),ctx=c.getContext('2d');let w=0,h=0,stars=[];
-function resize(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0);
- stars=Array.from({length:Math.min(110,Math.floor(w/3))},()=>({x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*1.7,v:.12+Math.random()*.42,a:.2+Math.random()*.65,p:Math.random()*6.28}));}
-function frame(t){ctx.clearRect(0,0,w,h);for(const s of stars){s.y-=s.v;s.p+=.025;if(s.y<0){s.y=h;s.x=Math.random()*w}
- const a=s.a*(.55+.45*Math.sin(s.p+t*.0007));ctx.beginPath();ctx.arc(s.x+Math.sin(s.p)*3,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,145,174,${a})`;ctx.shadowBlur=12;ctx.shadowColor='#ff315c';ctx.fill();}
- requestAnimationFrame(frame)}
-addEventListener('resize',resize);resize();requestAnimationFrame(frame);
-</script>
-</body></html>
+(()=>{
+const c=document.getElementById('flower'),x=c.getContext('2d');let W,H,D,parts=[],dust=[],start=performance.now();
+const snippets=['if (you) { bloom(); }','const love = infinite;','petal.open();','while (heart) glow();','0101 0110 1010','return "you";','rose.render();','❤  const always = true;'];
+function shape(a,r){
+ // Several overlapping, curled petal rings form a full frontal rose head.
+ const wave=1+0.20*Math.cos(8*a+2.2*r)+0.075*Math.cos(15*a-3*r);
+ const spiral=0.16+0.84*r;
+ const rr=spiral*wave;
+ return rr;
+}
+function resize(){
+ const b=c.getBoundingClientRect();D=Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
+ parts=[];dust=[];const cx=W/2,cy=H*.49,rad=Math.min(W*.39,H*.39);
+ // Sample a rose-shaped disc in concentric curled petal bands.
+ for(let ring=0;ring<30;ring++){
+  const r=.035+ring/30*.94, n=Math.floor(22+ring*4);
+  for(let j=0;j<n;j++){
+   const a=j/n*Math.PI*2+ring*.17+(Math.sin(j*12.7+ring)*.025);
+   const rr=shape(a,r);
+   const px=cx+Math.cos(a+ r*1.1)*rad*rr;
+   const py=cy+Math.sin(a+ r*1.1)*rad*rr*.91;
+   parts.push({x:px,y:py,a,r,delay:Math.random()*1.35+(1-r)*.35,
+    text:snippets[(j+ring*3)%snippets.length],size:6.5+Math.random()*2.2,
+    alpha:.48+Math.random()*.48,phase:Math.random()*6.28,offset:(Math.random()-.5)*95});
+  }
+ }
+ // Bright curled center
+ for(let i=0;i<190;i++){const a=i*.19,r=.008+i/190*.22,rr=shape(a,r);
+  parts.push({x:cx+Math.cos(a+r)*rad*rr*.8,y:cy+Math.sin(a+r)*rad*rr*.74,
+  a,r,delay:.35+i*.002,text:snippets[i%snippets.length],size:7.5,alpha:.9,phase:i,offset:60});}
+ dust=Array.from({length:155},()=>({x:Math.random()*W,y:Math.random()*H,r:.4+Math.random()*1.5,v:.12+Math.random()*.38,p:Math.random()*6.28,a:.15+Math.random()*.5}));
+}
+function frame(t){
+ const sec=(t-start)/1000;x.clearRect(0,0,W,H);
+ for(const d of dust){d.y-=d.v;d.p+=.02;if(d.y<0){d.y=H;d.x=Math.random()*W}
+  x.beginPath();x.arc(d.x+Math.sin(d.p)*3,d.y,d.r,0,7);x.fillStyle=`rgba(255,105,143,${d.a*(.6+.4*Math.sin(d.p))})`;x.shadowBlur=9;x.shadowColor='#ff315f';x.fill();}
+ const cx=W/2,cy=H*.49,rad=Math.min(W*.39,H*.39);
+ // Initial red particle cloud converges before the rose lettering resolves.
+ const assemble=Math.min(1,Math.max(0,(sec-.25)/2.5));
+ for(const p of parts){
+  const e=Math.max(0,Math.min(1,(sec-p.delay)/2.0));if(e<=0)continue;
+  const ease=1-Math.pow(1-e,3),scatter=(1-ease)*p.offset;
+  const px=p.x+Math.cos(p.a*3+p.phase)*scatter,py=p.y+Math.sin(p.a*3+p.phase)*scatter;
+  x.save();x.translate(px,py);
+  // Fine horizontal scanline texture, characteristic of the digital-code rose.
+  x.rotate(Math.sin(p.a*2)*.22);
+  x.font=`${p.size}px "Courier New",monospace`;x.textAlign='center';x.textBaseline='middle';
+  const shimmer=.5+.5*Math.sin(t*.002+p.phase);
+  x.fillStyle=`rgba(255,${70+Math.floor(shimmer*75)},${105+Math.floor(shimmer*85)},${p.alpha*ease})`;
+  x.shadowColor='#ff315e';x.shadowBlur=5+shimmer*5;x.fillText(p.text,0,0);
+  x.globalAlpha=.16*ease;x.fillStyle='#ffb3c4';x.fillRect(-10,3,20,.55);
+  x.restore();
+ }
+ // Soft circular glow behind the assembled flower.
+ const glow=x.createRadialGradient(cx,cy,rad*.08,cx,cy,rad*1.2);
+ glow.addColorStop(0,'rgba(255,40,88,.13)');glow.addColorStop(1,'rgba(255,20,60,0)');
+ x.fillStyle=glow;x.beginPath();x.arc(cx,cy,rad*1.2,0,Math.PI*2);x.fill();
+ requestAnimationFrame(frame);
+}
+document.getElementById('code').textContent=Array.from({length:9},(_,i)=>[
+'const petals = createRose(8);',
+'for (const petal of petals) {',
+'    await petal.unfold({ glow: true });',
+'}',
+'particles.gather("love");',
+'rose.render({ color: "#ff315e" });',
+'if (you) { bloom(); }',
+'// made of a thousand little lights'
+].join('\n')).join('\n\n');
+new ResizeObserver(resize).observe(c);resize();requestAnimationFrame(frame);
+})();
+</script></body></html>
