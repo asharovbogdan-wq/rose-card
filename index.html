@@ -51,45 +51,71 @@ function place(p, bloom, spin){
 }
 let start = performance.now();
 c.onclick = () => start = performance.now();   // тап = сначала
+// конверт: open 0..1 — клапан, front — передняя часть
+function envelope(cx, y, w, open, alpha, front){
+  const h = w*.6, l = cx-w/2, r = cx+w/2, top = y-h/2, bot = y+h/2;
+  const poly = (color, ...p) => { g.beginPath(); p.forEach(([a,b],i) => i ? g.lineTo(a,b) : g.moveTo(a,b));
+    g.closePath(); g.fillStyle = color; g.fill(); g.strokeStyle = '#d6aaa5'; g.lineWidth = 1.5; g.stroke(); };
+  g.globalAlpha = alpha;
+  const flap = () => poly('#fae9e2', [l,top], [r,top], [cx, top + h*.6*(1-2*open)]);
+  if (!front) { poly('#c99a98', [l,top], [r,top], [r,bot], [l,bot]); if (open > .5) flap(); }
+  else {
+    poly('#f5ded6', [l,top], [cx,y+h*.1], [r,top], [r,bot], [l,bot]);
+    if (open <= .5) { flap(); g.fillStyle = '#c81e46'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = `${w*.18}px serif`; g.fillText('\u2665', cx, top + h*.6*(1-2*open)); }
+  }
+  g.globalAlpha = 1;
+}
 function frame(now){
   const t = (now-start)/1000, cx = W/2, cy = H*.47;
   const bg = g.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*.7);
   bg.addColorStop(0,'#4a0f24'); bg.addColorStop(1,'#14060f');
   g.fillStyle = bg; g.fillRect(0,0,W,H);
-  const bloom = ease((t-.3)/4.3), fly = clamp((t-9)/3);
+  const bloom = ease((t-2)/5), fly = clamp((t-10.5)/3);
+  const open = ease((t-.8)/1), envA = 1 - ease((t-5)/1.5);
+  const ey = cy + S*.9 + ease((t-4.5)/2)*H*.2, ew = S*1.3;
+  if (envA > 0) envelope(cx, ey, ew, open, envA, false);
   const list = pts.map(p => ({p, q: place(p, bloom, t*.18)}));
   list.sort((m,n) => m.q[2]-n.q[2]);
   const fs = Math.max(7, S*.055);
   g.font = `bold ${fs}px monospace`;
   g.textAlign = 'center'; g.textBaseline = 'middle';
   if (fly < 1) for (const {p,q} of list) {
+    const m = ease((t-1.6-p.r*2.2)/2.4);   // 0 — в конверте, 1 — на месте
+    if (m <= 0) continue;
     let x = cx + q[0]*S, y = cy + q[1]*S;
+    x = cx + (x-cx)*m + Math.sin(m*3.1416)*(p.r2-.5)*S*.9;
+    y = ey + (y-ey)*m - Math.sin(m*3.1416)*S*.35;
     const light = clamp(.12 + p.u*.3 + (Math.abs(p.v)**3*.5 + p.u**4*.5)*.45 + q[2]*.15 - q[0]*.1);
     if (fly) {
       x += (p.r-.5)*W*.7*fly*fly + Math.sin(t*3+p.r2*6)*10*fly;
       y -= p.r2*H*.4*fly*fly;
     }
-    g.globalAlpha = 1 - fly*(.5+p.r*.5);
+    g.globalAlpha = (1 - fly*(.5+p.r*.5)) * Math.min(1, m*4);
     g.fillStyle = `hsl(${346-p.L},72%,${16+light*62}%)`;
     g.fillRect(x-fs*.3, y-fs*.3, fs*.55, fs*.55);
     g.fillStyle = `hsl(346,85%,${30+light*62}%)`;
     g.fillText(WORD[p.k % WORD.length], x, y);
   }
-  g.globalAlpha = 1; g.fillStyle = '#f3d5dc';
+  g.globalAlpha = 1;
+  if (envA > 0) envelope(cx, ey, ew, open, envA, true);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff0f5';
   g.font = `italic bold ${Math.min(40, W*.1)}px Georgia, serif`;
   g.shadowColor = '#ff3d7f'; g.shadowBlur = 18 + 8*Math.sin(t*3);
   g.fillText(TITLE.replace(':','') + ' \u2665', cx, H*.09);
   g.fillText(TITLE.replace(':','') + ' \u2665', cx, H*.09);
   g.shadowBlur = 0;
-  if (t > 10.5) {
+  if (t > 12) {
     g.font = `italic ${Math.min(34, W*.08)}px Georgia, serif`;
     const lines = [''];
-    MESSAGE.slice(0, Math.floor((t-10.5)*12)).split(' ').forEach(w => {
+    (MESSAGE + ' \u2665').slice(0, Math.floor((t-12)*12)).split(' ').forEach(w => {
       const last = lines[lines.length-1], next = last ? last+' '+w : w;
       if (g.measureText(next).width > W*.84 && last) lines.push(w);
       else lines[lines.length-1] = next;
     });
+    g.shadowColor = '#ff3d7f'; g.shadowBlur = 18 + 8*Math.sin(t*3);
     lines.forEach((l,i) => g.fillText(l, cx, cy + (i-(lines.length-1)/2)*44));
+    g.shadowBlur = 0;
   }
   requestAnimationFrame(frame);
 }
